@@ -1,0 +1,97 @@
+﻿
+> temp_app@0.0.0 lint
+> eslint .
+
+
+D:\shadils journal webapp\App.tsx
+   57:95  error  Unnecessary escape character: \/                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         no-useless-escape
+  210:9   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\shadils journal webapp\App.tsx:210:9
+  208 |     if (isOpen) {
+  209 |       if (initialEntry) {
+> 210 |         setContent(initialEntry.content);
+      |         ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  211 |       } else {
+  212 |         setContent('');
+  213 |       }                            react-hooks/set-state-in-effect
+  231:7   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\shadils journal webapp\App.tsx:231:7
+  229 |   useEffect(() => {
+  230 |     if (!isMagicPenActive) {
+> 231 |       setKeywords([]);
+      |       ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  232 |       return;
+  233 |     }
+  234 |                                                                      react-hooks/set-state-in-effect
+  495:7   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\shadils journal webapp\App.tsx:495:7
+  493 |   useEffect(() => {
+  494 |     if (isOpen) {
+> 495 |       setIsMagicPenActive(false);
+      |       ^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  496 |       setIsReadingAloud(false);
+  497 |       setKeywords([]);
+  498 |     } else {              react-hooks/set-state-in-effect
+  505:7   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\shadils journal webapp\App.tsx:505:7
+  503 |   useEffect(() => {
+  504 |     if (!isMagicPenActive || !entry) {
+> 505 |       setKeywords([]);
+      |       ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  506 |       return;
+  507 |     }
+  508 |                                                            react-hooks/set-state-in-effect
+  895:14  error  'err' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @typescript-eslint/no-unused-vars
+  989:5   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\shadils journal webapp\App.tsx:989:5
+  987 |     const existingEntries = getEntries();
+  988 |     const existingUser = getUser();
+> 989 |     setEntries(existingEntries);
+      |     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  990 |     setUser(existingUser);
+  991 |     setIsLoading(false);
+  992 |  react-hooks/set-state-in-effect
+
+D:\shadils journal webapp\youtubeUtils.ts
+  136:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  137:22  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  137:45  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  165:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+Γ£û 11 problems (11 errors, 0 warnings)
+
